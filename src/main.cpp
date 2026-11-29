@@ -25,10 +25,15 @@ void loop(){
   i2s_read(I2S_NUM_0, buffer, sizeof(buffer), &bytes_read, portMAX_DELAY);
   
   int frames = bytes_read / 8;
-  double rms = find_rms(buffer, frames, mic_slot);
-  double dbfs = find_dbfs(rms);
+  
+  double dbfs_left = find_dbfs(find_rms(buffer, frames, 0));
+  double dbfs_right = find_dbfs(find_rms(buffer, frames, 1));
 
-  Serial.print("DBFS :");
-  Serial.println(dbfs);
+  Serial.print("Mic 1 :");
+  Serial.print(dbfs_left);
+  Serial.print(", Mic 2 : ");
+  Serial.println(dbfs_right);
   delay(100);
+
+
 }
