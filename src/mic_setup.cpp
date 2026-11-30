@@ -1,7 +1,7 @@
 #include "mic_setup.h"
 
 
-void mic_setup(){
+void mic_setup(i2s_port_t port, int pin_sck, int pin_ws, int pin_sd){
     //configuration settings for I2S communicaiton
     i2s_config_t config = {};
     config.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX); // sets the ESP32 as the master, makes clock and rx which means we recieve data
@@ -20,13 +20,13 @@ void mic_setup(){
     pins.mck_io_num = I2S_PIN_NO_CHANGE;
     pins.data_out_num = I2S_PIN_NO_CHANGE;
     //SCK, WS, SD pin allocation
-    pins.bck_io_num = SCK_PIN;
-    pins.ws_io_num = WS_PIN;
-    pins.data_in_num = SD_PIN;
+    pins.bck_io_num = pin_sck;
+    pins.ws_io_num = pin_ws;
+    pins.data_in_num = pin_sd;
 
-    esp_err_t result_1 = i2s_driver_install(I2S_NUM_0, &config, 0, NULL);
+    esp_err_t result_1 = i2s_driver_install(port, &config, 0, NULL);
     if (result_1 == ESP_OK){
-        esp_err_t result_2 = i2s_set_pin(I2S_NUM_0, &pins);
+        esp_err_t result_2 = i2s_set_pin(port, &pins);
         if (result_2 == ESP_OK){
         Serial.println("Mic setup successful");
         }
