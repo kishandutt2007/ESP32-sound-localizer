@@ -48,6 +48,7 @@ void loop(){
   double loudest_sound = max(max(mic_1, mic_2), max(mic_3, mic_4));
 
   if (detect_clap(loudest_sound)){
+      Serial.print("DETECTION :");
       Serial.print("CLAP FOUND WITH THE FOLLOWING MIC SOUNDS");
       Serial.print("Mic 1 : ");
       Serial.print(mic_1);
